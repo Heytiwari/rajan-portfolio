@@ -1,8 +1,24 @@
 import { useEffect, useState } from "react";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+
 import {
-  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2,
-  ExternalLink, GraduationCap, BriefcaseBusiness, Sparkles, GitFork,
-  Star, MapPin, Download, ChevronRight
+  ArrowDown,
+  ArrowUpRight,
+  Mail,
+  Menu,
+  X,
+  Code2,
+  ExternalLink,
+  GraduationCap,
+  BriefcaseBusiness,
+  Sparkles,
+  GitFork,
+  Star,
+  MapPin,
+  Download,
+  ChevronRight
 } from "lucide-react";
 
 const GITHUB_USERNAME = "Heytiwari";
@@ -110,7 +126,7 @@ function App() {
                 Explore my work <ArrowUpRight size={18} />
               </a>
               <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-6 py-3 font-semibold text-slate-200 transition hover:border-sky-400/50 hover:text-sky-300">
-                <Linkedin size={18} /> Connect on LinkedIn
+                <FontAwesomeIcon icon={faLinkedin} /> Connect on LinkedIn
               </a>
             </div>
             <div className="mt-10 flex flex-wrap gap-2">
@@ -164,7 +180,7 @@ function App() {
               <div className="mb-6 flex items-center justify-between">
                 <div className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-400/10 text-xl font-bold text-sky-300">{project.mark}</div>
                 <div className="flex gap-2">
-                  {project.repo && <a aria-label={`Source code for ${project.name}`} href={project.repo} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-2 text-slate-400 hover:text-sky-300"><Github size={17} /></a>}
+                  {project.repo && <a aria-label={`Source code for ${project.name}`} href={project.repo} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-2 text-slate-400 hover:text-sky-300"><FontAwesomeIcon icon={faGithub} /></a>}
                   {project.live && <a aria-label={`Live demo for ${project.name}`} href={project.live} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-2 text-slate-400 hover:text-sky-300"><ExternalLink size={17} /></a>}
                 </div>
               </div>
@@ -214,8 +230,8 @@ function App() {
               <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Have a project or opportunity in mind?</h2>
               <p className="mt-4 leading-7 text-slate-400">I'm always open to connecting with developers, recruiters and people who enjoy building useful things with technology.</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"><Linkedin size={17} /> Connect on LinkedIn</a>
-                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50"><Github size={17} /> Follow on GitHub</a>
+                <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"><FontAwesomeIcon icon={faLinkedin} /> Connect on LinkedIn</a>
+                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50"><FontAwesomeIcon icon={faGithub} /> Follow on GitHub</a>
               </div>
             </div>
           </div>
@@ -226,8 +242,8 @@ function App() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} Rajan Kumar Tiwari. Built with React & Tailwind CSS.</p>
           <div className="flex items-center gap-4">
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-sky-300"><Github size={17} /></a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-sky-300"><Linkedin size={17} /></a>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-sky-300"><FontAwesomeIcon icon={faGithub} /></a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-sky-300"><FontAwesomeIcon icon={faLinkedin} /></a>
             <a href="#home" className="hover:text-sky-300">Back to top ↑</a>
           </div>
         </div>
