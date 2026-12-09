@@ -214,10 +214,168 @@ function FaqPage() {
   return <main className="page-main"><div className="container faq-container"><SectionIntro eyebrow="GOOD TO KNOW" title={<>Frequently asked<br /><span className="gradient-text">questions.</span></>} description="A few quick answers about my skills, work and current career goals." /><div className="faq-list">{faqs.map(([q, a], i) => <article className={`faq-item glass-card ${expanded === i ? "faq-expanded" : ""}`} key={q}><button onClick={() => setExpanded(expanded === i ? -1 : i)}><span><small>0{i + 1}</small>{q}</span><ChevronDown size={19} /></button>{expanded === i && <p>{a}</p>}</article>)}</div></div></main>;
 }
 
+
 function ContactPage() {
-  return <main className="page-main"><div className="container"><SectionIntro eyebrow="LET'S CONNECT" title={<>Have a good idea?<br /><span className="gradient-text">Let's talk.</span></>} description="I am interested in entry-level software development opportunities, collaboration and meaningful projects." /><div className="contact-layout"><div className="contact-copy"><h2>Start a conversation.</h2><p>Whether you have an opportunity, a project idea or simply want to connect, feel free to reach out through any of the channels below.</p><a className="contact-method glass-card" href={`mailto:${EMAIL}`}><span className="contact-method-icon"><Mail size={20} /></span><span><small>EMAIL ME</small><strong>{EMAIL}</strong></span><ArrowUpRight size={18} /></a><a className="contact-method glass-card" href={LINKEDIN_URL} target="_blank" rel="noreferrer"><span className="contact-method-icon"><FontAwesomeIcon icon={faLinkedin} /></span><span><small>CONNECT ON LINKEDIN</small><strong>Rajan Kumar Tiwari</strong></span><ArrowUpRight size={18} /></a><a className="contact-method glass-card" href={GITHUB_URL} target="_blank" rel="noreferrer"><span className="contact-method-icon"><FontAwesomeIcon icon={faGithub} /></span><span><small>EXPLORE MY CODE</small><strong>github.com/Heytiwari</strong></span><ArrowUpRight size={18} /></a></div><div className="contact-side glass-card"><div className="contact-orb" /><span className="eyeb
-  row">CURRENTLY</span><h2>Open to learning, contributing and growing.</h2><p>Looking forward to connecting with people and teams working on useful digital products.</p><div className="contact-location"><MapPin size={17} /> India</div><div className="contact-status"><span /> Open to opportunities</div></div></div></div></main>;
+  const [showForm, setShowForm] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setError("");
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: e.target.name.value,
+          email: e.target.email.value,
+          subject: e.target.subject.value,
+          message: e.target.message.value,
+          _subject: "New Portfolio Contact Message"
+        })
+      });
+
+      if (!response.ok) throw new Error("Message could not be sent.");
+
+      setSubmitted(true);
+      e.target.reset();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <main className="page-main">
+      <div className="container">
+        <SectionIntro
+          eyebrow="LET'S CONNECT"
+          title={<>Have a good idea?<br /><span className="gradient-text">Let's talk.</span></>}
+          description="I am interested in entry-level software development opportunities, collaboration and meaningful projects."
+        />
+
+        <div className="contact-layout">
+          <div className="contact-copy">
+            <h2>Start a conversation.</h2>
+            <p>
+              Whether you have an opportunity, a project idea or simply want
+              to connect, feel free to reach out through any of the channels below.
+            </p>
+
+            <button
+              type="button"
+              className="contact-method glass-card"
+              onClick={() => {
+                setShowForm(true);
+                setSubmitted(false);
+                setError("");
+              }}
+            >
+              <span className="contact-method-icon"><Mail size={20} /></span>
+              <span>
+                <small>EMAIL ME</small>
+                <strong>{EMAIL}</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </button>
+
+            <a className="contact-method glass-card" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              <span className="contact-method-icon"><FontAwesomeIcon icon={faLinkedin} /></span>
+              <span>
+                <small>CONNECT ON LINKEDIN</small>
+                <strong>Rajan Kumar Tiwari</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+
+            <a className="contact-method glass-card" href={GITHUB_URL} target="_blank" rel="noreferrer">
+              <span className="contact-method-icon"><FontAwesomeIcon icon={faGithub} /></span>
+              <span>
+                <small>EXPLORE MY CODE</small>
+                <strong>github.com/Heytiwari</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
+
+          <div className="contact-side glass-card">
+            <div className="contact-orb" />
+            <span className="eyebrow">CURRENTLY</span>
+            <h2>Open to learning, contributing and growing.</h2>
+            <p>Looking forward to connecting with people and teams working on useful digital products.</p>
+            <div className="contact-location"><MapPin size={17} /> India</div>
+            <div className="contact-status"><span /> Open to opportunities</div>
+          </div>
+        </div>
+      </div>
+
+      {showForm && (
+        <div className="contact-modal-overlay" onClick={() => setShowForm(false)}>
+          <div
+            className="contact-modal glass-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="contact-modal-close"
+              onClick={() => setShowForm(false)}
+              aria-label="Close form"
+            >
+              <X size={22} />
+            </button>
+
+            {submitted ? (
+              <div className="contact-success">
+                <CheckCircle2 size={48} />
+                <h2>Message Sent!</h2>
+                <p>Thank you for contacting me. I'll get back to you soon.</p>
+                <button className="nav-cta" onClick={() => setShowForm(false)}>
+                  Close
+                </button>
+              </div>
+            ) : (
+              <>
+                <span className="eyebrow">GET IN TOUCH</span>
+                <h2>Send Me a Message</h2>
+                <p>Fill in your details and I'll get back to you.</p>
+
+                <form onSubmit={handleSubmit} className="contact-form">
+                  <label>Your Name</label>
+                  <input name="name" type="text" placeholder="Enter your full name" required />
+
+                  <label>Your Email</label>
+                  <input name="email" type="email" placeholder="Enter your email address" required />
+
+                  <label>Subject</label>
+                  <input name="subject" type="text" placeholder="Enter subject" required />
+
+                  <label>Message</label>
+                  <textarea name="message" rows="5" placeholder="Write your message..." required />
+
+                  {error && <p className="contact-error">{error}</p>}
+
+                  <button type="submit" className="nav-cta" disabled={sending}>
+                    {sending ? "Sending..." : "Send Message"}
+                    <ArrowUpRight size={17} />
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </main>
+  );
 }
+
 
 function NotFoundPage() {
   return <main className="page-main"><div className="container not-found"><span className="eyebrow">404 / PAGE NOT FOUND</span><h1>Looks like this page<br /><span className="gradient-text">isn't here.</span></h1><ButtonLink to="/">Back to home <ArrowRight size={16} /></ButtonLink></div></main>;
