@@ -1500,11 +1500,27 @@ button {
   cursor: pointer;
 }
 
+
 .contact-method {
   display: flex;
   width: 100%;
   box-sizing: border-box;
 }
+
+/* Gmail button alignment */
+button.contact-method {
+  text-align: left;
+  justify-content: flex-start;
+}
+
+button.contact-method > span:nth-child(2) {
+  text-align: left;
+}
+
+button.contact-method > svg:last-child {
+  margin-left: auto;
+}
+
 
 @media (max-width: 480px) {
   .contact-modal {
