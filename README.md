@@ -198,7 +198,7 @@ The Contact page uses FormSubmit AJAX for email submission.
 
 The configured contact email is:
 
-**rajan9430@gmail.com**
+**hellotiwari94@gmail.com**
 
 The first-time FormSubmit email activation is required. Test the form after deployment to confirm successful email delivery.
 
@@ -240,7 +240,7 @@ Output Directory: dist
 
 - **GitHub:** https://github.com/Heytiwari
 - **LinkedIn:** https://www.linkedin.com/in/rajan-kumar-tiwari-740644349/
-- **Email:** rajan9430@gmail.com
+- **Email:** hellotiwari94@gmail.com
 
 ---
 
