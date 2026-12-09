@@ -6,12 +6,12 @@ import {
   BriefcaseBusiness, Layers3, Wrench, GraduationCap, BookOpen,
   MessageCircle, Mail, MapPin, ExternalLink,
   CheckCircle2, MonitorSmartphone, Palette, Search, ChevronDown,
-  Download, Sparkles, Terminal, Globe, FileCode2
+  Download, Sparkles, Terminal, Globe, FileCode2, Send, Filter, Eye, Award
 } from "lucide-react";
 
 const GITHUB_URL = "https://github.com/Heytiwari";
 const LINKEDIN_URL = "https://www.linkedin.com/in/rajan-kumar-tiwari-740644349/";
-const EMAIL = "hellotiwari94@gmail.com";
+const EMAIL = "rajan9430@gmail.com";
 const MEDINOVA_URL = "https://medinovahospital-chi.vercel.app/";
 
 const navItems = [
@@ -21,6 +21,7 @@ const navItems = [
   ["Services", "/services", Wrench],
   ["Skills", "/skills", Layers3],
   ["Projects", "/projects", Code2],
+  ["Certificates", "/certificates", Award],
   ["Blog", "/blog", BookOpen],
   ["FAQ", "/faq", MessageCircle],
   ["Contact", "/contact", Mail],
@@ -73,34 +74,9 @@ function currentPath() {
   return path || "/";
 }
 
-
 function PageLink({ to, children, className = "", onClick, ...props }) {
-  const handleClick = (e) => {
-    if (
-      e.button !== 0 ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.shiftKey ||
-      e.altKey
-    ) {
-      return;
-    }
-
-    e.preventDefault();
-
-    window.history.pushState({}, "", to);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-
-    onClick?.();
-  };
-
-  return (
-    <a href={to} className={className} onClick={handleClick} {...props}>
-      {children}
-    </a>
-  );
+  return <a href={to} className={className} onClick={onClick} {...props}>{children}</a>;
 }
-
 
 function ButtonLink({ to, children, secondary = false }) {
   return <PageLink to={to} className={`button ${secondary ? "button-secondary" : "button-primary"}`}>{children}</PageLink>;
@@ -133,11 +109,23 @@ function SiteFooter() {
   </div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Rajan Kumar Tiwari</span><span>Designed & built with React</span></div></footer>;
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onDetails }) {
   return <article className="project-card glass-card">
     <div className={`project-art ${project.featured ? "project-art-featured" : ""}`}><div className="art-top"><span className="art-window"><i /><i /><i /></span><span className="art-category">{project.category}</span></div><div className="art-letter">{project.mark}</div><span className="art-caption">SELECTED WORK / 0{projects.indexOf(project) + 1}</span></div>
-    <div className="project-info"><div className="project-title"><h3>{project.name}</h3><ArrowUpRight size={19} /></div><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-actions">{project.live && <a href={project.live} target="_blank" rel="noreferrer">Live preview <ExternalLink size={14} /></a>}<a href={project.repo} target="_blank" rel="noreferrer">Source code <FontAwesomeIcon icon={faGithub} /></a></div></div>
+    <div className="project-info"><div className="project-title"><h3>{project.name}</h3><ArrowUpRight size={19} /></div><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-actions"><button type="button" onClick={() => onDetails(project)}><Eye size={14} /> Project details</button>{project.live && <a href={project.live} target="_blank" rel="noreferrer">Live preview <ExternalLink size={14} /></a>}<a href={project.repo} target="_blank" rel="noreferrer">Source code <FontAwesomeIcon icon={faGithub} /></a></div></div>
   </article>;
+}
+
+function ProjectDetailsModal({ project, onClose }) {
+  useEffect(() => {
+    if (!project) return;
+    const onKey = event => event.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [project, onClose]);
+  if (!project) return null;
+  return <div className="modal-overlay" role="presentation" onMouseDown={event => event.target === event.currentTarget && onClose()}><section className="project-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><button className="modal-close" onClick={onClose} aria-label="Close project details"><X /></button><span className="eyebrow">PROJECT OVERVIEW</span><h2 id="project-modal-title">{project.name}</h2><p>{project.description}</p><h3>Technologies used</h3><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="modal-actions">{project.live && <a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">Live preview <ExternalLink size={15} /></a>}<a className="button button-secondary" href={project.repo} target="_blank" rel="noreferrer">Source code <FontAwesomeIcon icon={faGithub} /></a></div></section></div>;
 }
 
 function HomePage() {
@@ -158,17 +146,17 @@ function HomePage() {
   }, []);
   return <>
     <section className="hero-section"><div className="hero-grid-bg" /><div className="container hero-layout">
-      <div className="hero-copy"><div className="availability"><span /> OPEN TO OPPORTUNITIES</div><p className="hero-kicker">HELLO, I'M RAJAN KUMAR TIWARI</p><h1>I build digital<br /><span className="gradient-text">experiences.</span></h1><div className="role-line">{role}<span className="typing-caret">|</span></div><p className="hero-description">I turn ideas into responsive, user-friendly websites. I enjoy solving UI challenges, learning modern technologies and building projects that make the web easier to use.</p><div className="hero-actions"><ButtonLink to="/projects">Explore my work <ArrowRight size={17} /></ButtonLink><ButtonLink to="/contact" secondary>Get in touch <ArrowUpRight size={17} /></ButtonLink></div><div className="hero-social"><span>FOLLOW MY JOURNEY</span><a href={GITHUB_URL} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faGithub} /></a><a href={LINKEDIN_URL} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faLinkedin} /></a></div></div>
-      <div className="hero-visual"><div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="portrait-frame"><div className="portrait-top"><span /><span /><span /><small>PROFILE / RAJAN</small></div><img src="/rajan-profile.webp" alt="Rajan Kumar Tiwari" /><div className="portrait-bottom"><div><strong>Rajan Kumar Tiwari</strong><span>Frontend Developer</span></div><Code2 size={22} /></div></div><div className="float-chip chip-code"><Terminal size={17} /> Clean code</div><div className="float-chip chip-react"><Sparkles size={17} /> Always learning</div></div>
+      <div className="hero-copy"><div className="availability"><span /> OPEN TO OPPORTUNITIES</div><p className="hero-kicker">HELLO, I'M RAJAN KUMAR TIWARI</p><h1>I build digital<br /><span className="gradient-text">experiences.</span></h1><div className="role-line">{role}<span className="typing-caret">|</span></div><p className="hero-description">I turn ideas into responsive, user-friendly websites. I enjoy solving UI challenges, learning modern technologies and building projects that make the web easier to use.</p><div className="hero-actions"><ButtonLink to="/projects">Explore my work <ArrowRight size={17} /></ButtonLink><ButtonLink to="/contact" secondary>Get in touch <ArrowUpRight size={17} /></ButtonLink><a className="button button-secondary" href="/Rajan-Kumar-Tiwari-Resume.pdf" download><Download size={17} /> Download Resume</a></div><div className="hero-social"><span>FOLLOW MY JOURNEY</span><a href={GITHUB_URL} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faGithub} /></a><a href={LINKEDIN_URL} target="_blank" rel="noreferrer"><FontAwesomeIcon icon={faLinkedin} /></a></div></div>
+      <div className="hero-visual"><div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="portrait-frame"><div className="portrait-top"><span /><span /><span /><small>PROFILE / RAJAN</small></div><img src="/rajan-profile.webp" alt="Rajan Kumar Tiwari" fetchPriority="high" decoding="async" /><div className="portrait-bottom"><div><strong>Rajan Kumar Tiwari</strong><span>Frontend Developer</span></div><Code2 size={22} /></div></div><div className="float-chip chip-code"><Terminal size={17} /> Clean code</div><div className="float-chip chip-react"><Sparkles size={17} /> Always learning</div></div>
     </div><div className="container hero-foot"><span>BASED IN INDIA</span><span>SCROLL TO EXPLORE ↓</span></div></section>
     <section className="section-block"><div className="container split-intro"><div><span className="eyebrow">A LITTLE ABOUT ME</span><h2>Curiosity drives<br />my <span className="gradient-text">growth.</span></h2></div><div><p>I am a BCA graduate building my career in software development. My professional background in dispatch supervision taught me discipline, communication and ownership—skills I now bring into every development project.</p><PageLink to="/about" className="text-action">More about me <ArrowUpRight size={16} /></PageLink></div></div></section>
-    <section className="section-block section-muted"><div className="container"><div className="section-topline"><div><span className="eyebrow">RECENT WORK</span><h2>Selected <span className="gradient-text">projects.</span></h2></div><PageLink to="/projects" className="text-action">View all projects <ArrowUpRight size={16} /></PageLink></div><div className="project-grid">{projects.slice(0, 2).map(p => <ProjectCard key={p.name} project={p} />)}</div></div></section>
+    <section className="section-block section-muted"><div className="container"><div className="section-topline"><div><span className="eyebrow">RECENT WORK</span><h2>Selected <span className="gradient-text">projects.</span></h2></div><PageLink to="/projects" className="text-action">View all projects <ArrowUpRight size={16} /></PageLink></div><div className="project-grid">{projects.slice(0, 2).map(p => <ProjectCard key={p.name} project={p} onDetails={() => { window.location.href = "/projects"; }} />)}</div></div></section>
     <section className="cta-section"><div className="container cta-panel"><div><span className="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Let's create something<br /><span className="gradient-text">meaningful.</span></h2></div><ButtonLink to="/contact">Start a conversation <ArrowUpRight size={17} /></ButtonLink></div></section>
   </>;
 }
 
 function AboutPage() {
-  return <main className="page-main"><div className="container"><SectionIntro eyebrow="WHO I AM" title={<>A little more<br /><span className="gradient-text">about me.</span></>} description="My background, the way I approach work and what motivates me to keep learning." /><div className="about-layout"><div className="about-photo glass-card"><img src="/rajan-profile.webp" alt="Rajan Kumar Tiwari" /><div className="photo-caption"><span>RAJAN KUMAR TIWARI</span><span>DEVELOPER / INDIA</span></div></div><div className="about-copy"><span className="eyebrow">MY STORY</span><h2>From operations to<br />building for the web.</h2><p>I am a BCA graduate from <strong>Manipal University Jaipur</strong> and currently strengthening my software development skills at <strong>Red & White Multimedia Education</strong>.</p><p>Before moving towards software development, I gained over four years of professional experience as a Dispatch Supervisor. That role helped me build communication, teamwork, leadership, problem-solving and time-management skills.</p><p>Today, I focus on frontend development, responsive layouts and creating clear user experiences. I am improving my JavaScript and React.js skills while progressing towards full-stack development.</p><div className="about-facts"><div><strong>BCA</strong><span>Graduate</span></div><div><strong>4+ Years</strong><span>Professional experience</span></div><div><strong>Always</strong><span>Learning mindset</span></div></div><ButtonLink to="/contact">Let's connect <ArrowUpRight size={16} /></ButtonLink></div></div></div></main>;
+  return <main className="page-main"><div className="container"><SectionIntro eyebrow="WHO I AM" title={<>A little more<br /><span className="gradient-text">about me.</span></>} description="My background, the way I approach work and what motivates me to keep learning." /><div className="about-layout"><div className="about-photo glass-card"><img src="/rajan-profile.webp" alt="Rajan Kumar Tiwari" loading="lazy" decoding="async" /><div className="photo-caption"><span>RAJAN KUMAR TIWARI</span><span>DEVELOPER / INDIA</span></div></div><div className="about-copy"><span className="eyebrow">MY STORY</span><h2>From operations to<br />building for the web.</h2><p>I am a BCA graduate from <strong>Manipal University Jaipur</strong> and currently strengthening my software development skills at <strong>Red & White Multimedia Education</strong>.</p><p>Before moving towards software development, I gained over four years of professional experience as a Dispatch Supervisor. That role helped me build communication, teamwork, leadership, problem-solving and time-management skills.</p><p>Today, I focus on frontend development, responsive layouts and creating clear user experiences. I am improving my JavaScript and React.js skills while progressing towards full-stack development.</p><div className="about-facts"><div><strong>BCA</strong><span>Graduate</span></div><div><strong>4+ Years</strong><span>Professional experience</span></div><div><strong>Always</strong><span>Learning mindset</span></div></div><ButtonLink to="/contact">Let's connect <ArrowUpRight size={16} /></ButtonLink></div></div></div></main>;
 }
 
 function ExperiencePage() {
@@ -197,7 +185,19 @@ function SkillsPage() {
 }
 
 function ProjectsPage() {
-  return <main className="page-main"><div className="container"><SectionIntro eyebrow="PORTFOLIO" title={<>Selected<br /><span className="gradient-text">projects.</span></>} description="A selection of my web development work and hands-on learning projects. Open a live preview or explore the source code." /><div className="project-grid project-grid-all">{projects.map(p => <ProjectCard key={p.name} project={p} />)}</div><div className="github-callout glass-card"><div className="github-callout-icon"><FontAwesomeIcon icon={faGithub} /></div><div><h2>Explore more on GitHub</h2><p>Visit my GitHub profile to see repositories and ongoing practice work.</p></div><a href={GITHUB_URL} target="_blank" rel="noreferrer">Visit GitHub <ArrowUpRight size={16} /></a></div></div></main>;
+  const [category, setCategory] = useState("All");
+  const [selected, setSelected] = useState(null);
+  const categories = ["All", ...new Set(projects.map(project => project.category))];
+  const filtered = category === "All" ? projects : projects.filter(project => project.category === category);
+  return <main className="page-main"><div className="container"><SectionIntro eyebrow="PORTFOLIO" title={<>Selected<br /><span className="gradient-text">projects.</span></>} description="A selection of my web development work and hands-on learning projects. Filter by category or open a project to see more details." /><div className="project-filter" aria-label="Filter projects"><span><Filter size={16} /> Filter projects</span>{categories.map(item => <button type="button" key={item} className={category === item ? "filter-active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="project-grid project-grid-all">{filtered.map(project => <ProjectCard key={project.name} project={project} onDetails={setSelected} />)}</div>{filtered.length === 0 && <p className="empty-state">No projects found in this category.</p>}<div className="github-callout glass-card"><div className="github-callout-icon"><FontAwesomeIcon icon={faGithub} /></div><div><h2>Explore more on GitHub</h2><p>Visit my GitHub profile to see repositories and ongoing practice work.</p></div><a href={GITHUB_URL} target="_blank" rel="noreferrer">Visit GitHub <ArrowUpRight size={16} /></a></div></div><ProjectDetailsModal project={selected} onClose={() => setSelected(null)} /></main>;
+}
+
+function CertificatesPage() {
+  const certificates = [
+    { title: "BCA — Manipal University Jaipur", type: "Education", detail: "Academic qualification", status: "Certificate image can be added" },
+    { title: "Software Development — Red & White", type: "Professional training", detail: "Ongoing software development learning", status: "Certificate image can be added" },
+  ];
+  return <main className="page-main"><div className="container"><SectionIntro eyebrow="LEARNING & ACHIEVEMENTS" title={<>Certificates &<br /><span className="gradient-text">credentials.</span></>} description="A dedicated place for verified certificates and learning achievements. Only confirmed credentials are listed here; certificate scans can be added when ready." /><div className="certificate-grid">{certificates.map((item, index) => <article className="certificate-card glass-card" key={item.title}><div className="certificate-art"><Award size={34} /><span>CREDENTIAL 0{index + 1}</span></div><div className="certificate-info"><span className="eyebrow">{item.type}</span><h2>{item.title}</h2><p>{item.detail}</p><span className="certificate-placeholder">{item.status}</span></div></article>)}</div><div className="note-panel"><Award size={19} /><p>To display certificate images, add the original files to <strong>public/certificates/</strong>. We can then replace these placeholders with the actual certificate previews and viewing links.</p></div></div></main>;
 }
 
 function BlogPage() {
@@ -214,168 +214,25 @@ function FaqPage() {
   return <main className="page-main"><div className="container faq-container"><SectionIntro eyebrow="GOOD TO KNOW" title={<>Frequently asked<br /><span className="gradient-text">questions.</span></>} description="A few quick answers about my skills, work and current career goals." /><div className="faq-list">{faqs.map(([q, a], i) => <article className={`faq-item glass-card ${expanded === i ? "faq-expanded" : ""}`} key={q}><button onClick={() => setExpanded(expanded === i ? -1 : i)}><span><small>0{i + 1}</small>{q}</span><ChevronDown size={19} /></button>{expanded === i && <p>{a}</p>}</article>)}</div></div></main>;
 }
 
-
 function ContactPage() {
-  const [showForm, setShowForm] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSending(true);
-    setError("");
-
+  const [status, setStatus] = useState("idle");
+  const [message, setMessage] = useState("");
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setStatus("sending"); setMessage("");
+    const form = event.currentTarget;
+    const payload = { name: form.name.value.trim(), email: form.email.value.trim(), subject: form.subject.value.trim(), message: form.message.value.trim(), _honey: form._honey.value, _subject: "New Portfolio Contact Message", _template: "table" };
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          name: e.target.name.value,
-          email: e.target.email.value,
-          subject: e.target.subject.value,
-          message: e.target.message.value,
-          _subject: "New Portfolio Contact Message"
-        })
-      });
-
-      if (!response.ok) throw new Error("Message could not be sent.");
-
-      setSubmitted(true);
-      e.target.reset();
-    } catch {
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setSending(false);
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      const result = await response.json();
+      if (!response.ok || result.success === false || result.success === "false") throw new Error(result.message || "Message could not be sent.");
+      setStatus("success"); setMessage("Thanks! Your message has been submitted successfully."); form.reset();
+    } catch (error) {
+      setStatus("error"); setMessage("Message could not be sent right now. Please email me directly at " + EMAIL + ".");
     }
-  };
-
-  return (
-    <main className="page-main">
-      <div className="container">
-        <SectionIntro
-          eyebrow="LET'S CONNECT"
-          title={<>Have a good idea?<br /><span className="gradient-text">Let's talk.</span></>}
-          description="I am interested in entry-level software development opportunities, collaboration and meaningful projects."
-        />
-
-        <div className="contact-layout">
-          <div className="contact-copy">
-            <h2>Start a conversation.</h2>
-            <p>
-              Whether you have an opportunity, a project idea or simply want
-              to connect, feel free to reach out through any of the channels below.
-            </p>
-
-            <button
-              type="button"
-              className="contact-method glass-card"
-              onClick={() => {
-                setShowForm(true);
-                setSubmitted(false);
-                setError("");
-              }}
-            >
-              <span className="contact-method-icon"><Mail size={20} /></span>
-              <span>
-                <small>EMAIL ME</small>
-                <strong>{EMAIL}</strong>
-              </span>
-              <ArrowUpRight size={18} />
-            </button>
-
-            <a className="contact-method glass-card" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-              <span className="contact-method-icon"><FontAwesomeIcon icon={faLinkedin} /></span>
-              <span>
-                <small>CONNECT ON LINKEDIN</small>
-                <strong>Rajan Kumar Tiwari</strong>
-              </span>
-              <ArrowUpRight size={18} />
-            </a>
-
-            <a className="contact-method glass-card" href={GITHUB_URL} target="_blank" rel="noreferrer">
-              <span className="contact-method-icon"><FontAwesomeIcon icon={faGithub} /></span>
-              <span>
-                <small>EXPLORE MY CODE</small>
-                <strong>github.com/Heytiwari</strong>
-              </span>
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-
-          <div className="contact-side glass-card">
-            <div className="contact-orb" />
-            <span className="eyebrow">CURRENTLY</span>
-            <h2>Open to learning, contributing and growing.</h2>
-            <p>Looking forward to connecting with people and teams working on useful digital products.</p>
-            <div className="contact-location"><MapPin size={17} /> India</div>
-            <div className="contact-status"><span /> Open to opportunities</div>
-          </div>
-        </div>
-      </div>
-
-      {showForm && (
-        <div className="contact-modal-overlay" onClick={() => setShowForm(false)}>
-          <div
-            className="contact-modal glass-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="contact-modal-close"
-              onClick={() => setShowForm(false)}
-              aria-label="Close form"
-            >
-              <X size={22} />
-            </button>
-
-            {submitted ? (
-              <div className="contact-success">
-                <CheckCircle2 size={48} />
-                <h2>Message Sent!</h2>
-                <p>Thank you for contacting me. I'll get back to you soon.</p>
-                <button className="nav-cta" onClick={() => setShowForm(false)}>
-                  Close
-                </button>
-              </div>
-            ) : (
-              <>
-                <span className="eyebrow">GET IN TOUCH</span>
-                <h2>Send Me a Message</h2>
-                <p>Fill in your details and I'll get back to you.</p>
-
-                <form onSubmit={handleSubmit} className="contact-form">
-                  <label>Your Name</label>
-                  <input name="name" type="text" placeholder="Enter your full name" required />
-
-                  <label>Your Email</label>
-                  <input name="email" type="email" placeholder="Enter your email address" required />
-
-                  <label>Subject</label>
-                  <input name="subject" type="text" placeholder="Enter subject" required />
-
-                  <label>Message</label>
-                  <textarea name="message" rows="5" placeholder="Write your message..." required />
-
-                  {error && <p className="contact-error">{error}</p>}
-
-                  <button type="submit" className="nav-cta" disabled={sending}>
-                    {sending ? "Sending..." : "Send Message"}
-                    <ArrowUpRight size={17} />
-                  </button>
-                </form>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </main>
-  );
+  }
+  return <main className="page-main"><div className="container"><SectionIntro eyebrow="LET'S CONNECT" title={<>Have a good idea?<br /><span className="gradient-text">Let's talk.</span></>} description="I am interested in entry-level software development opportunities, collaboration and meaningful projects." /><div className="contact-layout"><div className="contact-copy"><h2>Start a conversation.</h2><p>Send a message using the form or connect through any of the channels below.</p><form className="contact-form glass-card" onSubmit={handleSubmit}><input className="form-honeypot" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" /><label htmlFor="contact-name">Your name</label><input id="contact-name" name="name" autoComplete="name" placeholder="Enter your name" required maxLength="100" /><label htmlFor="contact-email">Email address</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength="150" /><label htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" placeholder="What would you like to discuss?" required maxLength="150" /><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" placeholder="Write your message..." required maxLength="3000" /><button className="button button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Send message"} <Send size={16} /></button>{message && <p className={`form-feedback ${status}`} role="status">{message}</p>}</form><a className="contact-method glass-card" href={`mailto:${EMAIL}`}><span className="contact-method-icon"><Mail size={20} /></span><span><small>EMAIL ME</small><strong>{EMAIL}</strong></span><ArrowUpRight size={18} /></a><a className="contact-method glass-card" href={LINKEDIN_URL} target="_blank" rel="noreferrer"><span className="contact-method-icon"><FontAwesomeIcon icon={faLinkedin} /></span><span><small>CONNECT ON LINKEDIN</small><strong>Rajan Kumar Tiwari</strong></span><ArrowUpRight size={18} /></a><a className="contact-method glass-card" href={GITHUB_URL} target="_blank" rel="noreferrer"><span className="contact-method-icon"><FontAwesomeIcon icon={faGithub} /></span><span><small>EXPLORE MY CODE</small><strong>github.com/Heytiwari</strong></span><ArrowUpRight size={18} /></a></div><div className="contact-side glass-card"><div className="contact-orb" /><span className="eyebrow">CURRENTLY</span><h2>Open to learning, contributing and growing.</h2><p>Looking forward to connecting with people and teams working on useful digital products.</p><div className="contact-location"><MapPin size={17} /> India</div><div className="contact-status"><span /> Open to opportunities</div></div></div></div></main>;
 }
-
 
 function NotFoundPage() {
   return <main className="page-main"><div className="container not-found"><span className="eyebrow">404 / PAGE NOT FOUND</span><h1>Looks like this page<br /><span className="gradient-text">isn't here.</span></h1><ButtonLink to="/">Back to home <ArrowRight size={16} /></ButtonLink></div></main>;
@@ -383,52 +240,24 @@ function NotFoundPage() {
 
 const pageMap = {
   "/": HomePage, "/about": AboutPage, "/experience": ExperiencePage,
-  "/services": ServicesPage, "/skills": SkillsPage, "/projects": ProjectsPage,
+  "/services": ServicesPage, "/skills": SkillsPage, "/projects": ProjectsPage, "/certificates": CertificatesPage,
   "/blog": BlogPage, "/faq": FaqPage, "/contact": ContactPage,
 };
 
-
 export default function App() {
-  const [path, setPath] = useState(currentPath());
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setPath(currentPath());
-    };
-
-    window.addEventListener("popstate", handlePopState);
-
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
-  }, []);
-
+  const path = currentPath();
   const Page = pageMap[path] || NotFoundPage;
-
   useEffect(() => {
-    const titles = {
-      "/": "Rajan Kumar Tiwari | Frontend Developer",
-      "/about": "About | Rajan Kumar Tiwari",
-      "/experience": "Experience | Rajan Kumar Tiwari",
-      "/services": "Services | Rajan Kumar Tiwari",
-      "/skills": "Skills | Rajan Kumar Tiwari",
-      "/projects": "Projects | Rajan Kumar Tiwari",
-      "/blog": "Learning Journal | Rajan Kumar Tiwari",
-      "/faq": "FAQ | Rajan Kumar Tiwari",
-      "/contact": "Contact | Rajan Kumar Tiwari"
-    };
-
+    const titles = { "/": "Rajan Kumar Tiwari | Frontend Developer", "/about": "About | Rajan Kumar Tiwari", "/experience": "Experience | Rajan Kumar Tiwari", "/services": "Services | Rajan Kumar Tiwari", "/skills": "Skills | Rajan Kumar Tiwari", "/projects": "Projects | Rajan Kumar Tiwari", "/certificates": "Certificates | Rajan Kumar Tiwari", "/blog": "Learning Journal | Rajan Kumar Tiwari", "/faq": "FAQ | Rajan Kumar Tiwari", "/contact": "Contact | Rajan Kumar Tiwari" };
     document.title = titles[path] || "Page Not Found | Rajan Kumar Tiwari";
+    const descriptions = { "/": "Rajan Kumar Tiwari — Frontend Developer and aspiring Full Stack Developer. Explore projects, skills, experience and contact details.", "/projects": "Explore selected frontend development projects by Rajan Kumar Tiwari, including live previews, source code and project details.", "/certificates": "View education and professional learning credentials of Rajan Kumar Tiwari.", "/contact": "Contact Rajan Kumar Tiwari for entry-level software development opportunities and collaboration." };
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) { description = document.createElement("meta"); description.name = "description"; document.head.appendChild(description); }
+    description.content = descriptions[path] || "Explore the portfolio, skills and developer journey of Rajan Kumar Tiwari.";
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
+    canonical.href = `${window.location.origin}${path}`;
     window.scrollTo(0, 0);
   }, [path]);
-
-  return (
-    <div className="site-shell">
-      <div className="ambient ambient-a" />
-      <div className="ambient ambient-b" />
-      <SiteHeader path={path} />
-      <Page />
-      <SiteFooter />
-    </div>
-  );
+  return <div className="site-shell"><div className="ambient ambient-a" /><div className="ambient ambient-b" /><SiteHeader path={path} /><Page /><SiteFooter /></div>;
 }

@@ -1378,156 +1378,244 @@ button {
   }
 }
 
-
-/* Contact Form Popup */
-
-.contact-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
+/* Portfolio upgrades: project filters, details, certificates and contact form */
+.project-filter {
   display: flex;
   align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: -20px 0 27px;
+  padding: 14px;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  background: #ffffff04;
+}
+.project-filter > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 8px;
+  color: #91a6c2;
+  font-size: 11px;
+  font-weight: 700;
+}
+.project-filter button {
+  padding: 8px 12px;
+  border: 1px solid #ffffff18;
+  border-radius: 7px;
+  background: #ffffff06;
+  color: #aabbd0;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.project-filter button:hover,
+.project-filter button.filter-active {
+  border-color: #69bfff88;
+  background: #2479bd26;
+  color: #8bd0ff;
+}
+.project-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #7bc7ff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.project-actions button:hover {
+  color: #fff;
+}
+.modal-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
   padding: 20px;
-  background: rgba(2, 6, 23, 0.82);
-  backdrop-filter: blur(10px);
+  background: #020711c9;
+  backdrop-filter: blur(12px);
 }
-
-.contact-modal {
+.project-modal {
   position: relative;
-  width: 100%;
-  max-width: 520px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 35px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 22px;
-  background: rgba(15, 23, 42, 0.96);
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  width: min(100%, 560px);
+  padding: 34px;
+  border-radius: 18px;
+  box-shadow: 0 25px 90px #0009;
 }
-
-.contact-modal-close {
+.modal-close {
   position: absolute;
   top: 18px;
   right: 18px;
-  border: 0;
-  background: transparent;
-  color: #fff;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff1c;
+  border-radius: 9px;
+  background: #ffffff08;
+  color: #dceaff;
   cursor: pointer;
 }
-
-.contact-modal h2 {
-  margin: 12px 0;
-  font-size: 28px;
+.project-modal h2 {
+  margin: 14px 40px 12px 0;
+  font: 800 30px Manrope;
 }
-
-.contact-modal > p {
-  color: #a1a1aa;
-  margin-bottom: 24px;
+.project-modal > p {
+  color: #9aacc4;
+  font-size: 13px;
+  line-height: 1.8;
 }
-
-.contact-form {
+.project-modal h3 {
+  margin: 25px 0 12px;
+  font: 700 13px Manrope;
+  color: #e7f1ff;
+}
+.modal-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.certificate-card {
+  overflow: hidden;
+  border-radius: 15px;
+}
+.certificate-art {
+  min-height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
+  background: radial-gradient(circle at 50% 45%, #1e4d75, #101b31 72%);
+  color: #80caff;
 }
-
-.contact-form label {
-  color: #e2e8f0;
-  font-size: 14px;
-  font-weight: 500;
+.certificate-art span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #9bb7d6;
+}
+.certificate-info {
+  padding: 22px;
+}
+.certificate-info h2 {
+  margin: 9px 0;
+  font: 700 17px Manrope;
+}
+.certificate-info p {
+  color: #96a9c2;
+  font-size: 12px;
+}
+.certificate-placeholder {
+  display: inline-block;
   margin-top: 8px;
+  color: #83c8ff;
+  font-size: 10px;
 }
-
+.contact-form {
+  display: grid;
+  gap: 9px;
+  margin: 22px 0;
+  padding: 22px;
+  border-radius: 14px;
+}
+.contact-form label {
+  margin-top: 5px;
+  color: #b8c9df;
+  font-size: 11px;
+  font-weight: 700;
+}
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  padding: 13px 15px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid #ffffff1a;
+  border-radius: 8px;
   outline: none;
-  font: inherit;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
-}
-
-.contact-form textarea {
+  background: #081322;
+  color: #edf5ff;
+  font-family: inherit;
+  font-size: 12px;
   resize: vertical;
 }
-
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #58b8ff;
+  box-shadow: 0 0 0 3px #319fff18;
+}
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #94a3b8;
+  color: #667d99;
 }
-
-.contact-form .nav-cta {
-  justify-content: center;
-  margin-top: 12px;
+.contact-form button {
+  justify-self: start;
+  margin-top: 8px;
+  border: 0;
   cursor: pointer;
 }
-
-.contact-form .nav-cta:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.contact-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
-.contact-error {
-  color: #f87171;
-  font-size: 14px;
+.form-feedback {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
 }
-
-.contact-success {
+.form-feedback.success {
+  color: #7ee0b5;
+}
+.form-feedback.error {
+  color: #ff9b9b;
+}
+.empty-state {
+  padding: 30px;
   text-align: center;
-  padding: 30px 10px;
+  color: #9aacc4;
 }
-
-.contact-success > svg {
-  color: #22c55e;
-}
-
-.contact-success p {
-  color: #a1a1aa;
-  margin: 12px 0 24px;
-}
-
-.contact-success .nav-cta {
-  cursor: pointer;
-}
-
-
-.contact-method {
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Gmail button alignment */
-button.contact-method {
-  text-align: left;
-  justify-content: flex-start;
-}
-
-button.contact-method > span:nth-child(2) {
-  text-align: left;
-}
-
-button.contact-method > svg:last-child {
-  margin-left: auto;
-}
-
-
-@media (max-width: 480px) {
-  .contact-modal {
-    padding: 28px 20px;
+@media (max-width: 620px) {
+  .certificate-grid {
+    grid-template-columns: 1fr;
   }
-
-  .contact-modal h2 {
-    font-size: 23px;
+  .project-modal {
+    padding: 25px 20px;
   }
+  .project-modal h2 {
+    font-size: 24px;
+  }
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions .button {
+    width: 100%;
+  }
+  .project-filter {
+    margin-top: -10px;
+  }
+  .project-filter > span {
+    width: 100%;
+  }
+  .contact-form {
+    padding: 17px;
+  }
+}
+
+.form-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
 }
