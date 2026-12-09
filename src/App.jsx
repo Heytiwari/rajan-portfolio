@@ -73,9 +73,34 @@ function currentPath() {
   return path || "/";
 }
 
+
 function PageLink({ to, children, className = "", onClick, ...props }) {
-  return <a href={to} className={className} onClick={onClick} {...props}>{children}</a>;
+  const handleClick = (e) => {
+    if (
+      e.button !== 0 ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+
+    e.preventDefault();
+
+    window.history.pushState({}, "", to);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+
+    onClick?.();
+  };
+
+  return (
+    <a href={to} className={className} onClick={handleClick} {...props}>
+      {children}
+    </a>
+  );
 }
+
 
 function ButtonLink({ to, children, secondary = false }) {
   return <PageLink to={to} className={`button ${secondary ? "button-secondary" : "button-primary"}`}>{children}</PageLink>;
@@ -204,13 +229,48 @@ const pageMap = {
   "/blog": BlogPage, "/faq": FaqPage, "/contact": ContactPage,
 };
 
+
 export default function App() {
-  const path = currentPath();
-  const Page = pageMap[path] || NotFoundPage;
+  const [path, setPath] = useState(currentPath());
+
   useEffect(() => {
-    const titles = { "/": "Rajan Kumar Tiwari | Frontend Developer", "/about": "About | Rajan Kumar Tiwari", "/experience": "Experience | Rajan Kumar Tiwari", "/services": "Services | Rajan Kumar Tiwari", "/skills": "Skills | Rajan Kumar Tiwari", "/projects": "Projects | Rajan Kumar Tiwari", "/blog": "Learning Journal | Rajan Kumar Tiwari", "/faq": "FAQ | Rajan Kumar Tiwari", "/contact": "Contact | Rajan Kumar Tiwari" };
+    const handlePopState = () => {
+      setPath(currentPath());
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  const Page = pageMap[path] || NotFoundPage;
+
+  useEffect(() => {
+    const titles = {
+      "/": "Rajan Kumar Tiwari | Frontend Developer",
+      "/about": "About | Rajan Kumar Tiwari",
+      "/experience": "Experience | Rajan Kumar Tiwari",
+      "/services": "Services | Rajan Kumar Tiwari",
+      "/skills": "Skills | Rajan Kumar Tiwari",
+      "/projects": "Projects | Rajan Kumar Tiwari",
+      "/blog": "Learning Journal | Rajan Kumar Tiwari",
+      "/faq": "FAQ | Rajan Kumar Tiwari",
+      "/contact": "Contact | Rajan Kumar Tiwari"
+    };
+
     document.title = titles[path] || "Page Not Found | Rajan Kumar Tiwari";
     window.scrollTo(0, 0);
   }, [path]);
-  return <div className="site-shell"><div className="ambient ambient-a" /><div className="ambient ambient-b" /><SiteHeader path={path} /><Page /><SiteFooter /></div>;
+
+  return (
+    <div className="site-shell">
+      <div className="ambient ambient-a" />
+      <div className="ambient ambient-b" />
+      <SiteHeader path={path} />
+      <Page />
+      <SiteFooter />
+    </div>
+  );
 }
