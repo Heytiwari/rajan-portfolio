@@ -1619,3 +1619,257 @@ button {
   height: 1px !important;
   opacity: 0 !important;
 }
+
+/* Theme toggle, sticky header and back-to-top */
+.site-shell {
+  overflow: clip;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  isolation: isolate;
+}
+.nav-wrap {
+  position: relative;
+}
+.theme-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 0 12px;
+  border: 1px solid #67baff55;
+  border-radius: 30px;
+  background: #63b9ff12;
+  color: #8bcfff;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+.theme-toggle:hover {
+  border-color: #70c4ff;
+  background: #60b8ff20;
+  transform: translateY(-1px);
+}
+.back-to-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 120;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #75c5ff70;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #167fe9, #555be8);
+  color: #fff;
+  box-shadow: 0 10px 30px #0004;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.back-to-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px #247de655;
+}
+.theme-toggle:focus-visible,
+.back-to-top:focus-visible {
+  outline: 3px solid #70bfff;
+  outline-offset: 3px;
+}
+
+/* Light theme */
+.site-shell[data-theme="light"] {
+  color: #17243a;
+  background:
+    radial-gradient(ellipse at 12% 8%, #d8eaff 0%, transparent 36%), #f4f7fc;
+}
+.site-shell[data-theme="light"] .site-header {
+  background: #f8fbfff0;
+  border-bottom-color: #17243a16;
+  box-shadow: 0 5px 24px #1e3b5a0b;
+}
+.site-shell[data-theme="light"] .main-nav a {
+  color: #52627a;
+}
+.site-shell[data-theme="light"] .main-nav a:hover,
+.site-shell[data-theme="light"] .main-nav a.active {
+  color: #0878d1;
+}
+.site-shell[data-theme="light"] .nav-cta,
+.site-shell[data-theme="light"] .theme-toggle {
+  color: #0878d1;
+  border-color: #1685dc55;
+  background: #e8f4ff;
+}
+.site-shell[data-theme="light"] .mobile-menu {
+  color: #24344c;
+  border-color: #24344c25;
+  background: #eaf2fb;
+}
+.site-shell[data-theme="light"] .main-nav {
+  background: #f8fbff;
+  border-bottom-color: #17243a18;
+}
+.site-shell[data-theme="light"] .gradient-text {
+  background: linear-gradient(100deg, #173c69 0%, #087bc9 53%, #6753c8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.site-shell[data-theme="light"] .glass-card,
+.site-shell[data-theme="light"] .service-card,
+.site-shell[data-theme="light"] .timeline-card,
+.site-shell[data-theme="light"] .skill-group,
+.site-shell[data-theme="light"] .journal-card,
+.site-shell[data-theme="light"] .faq-item,
+.site-shell[data-theme="light"] .contact-side,
+.site-shell[data-theme="light"] .contact-method,
+.site-shell[data-theme="light"] .project-card,
+.site-shell[data-theme="light"] .certificate-card {
+  background: linear-gradient(145deg, #ffffff, #f2f6fc);
+  border-color: #1e42651c;
+  box-shadow:
+    0 16px 45px #24476b0d,
+    inset 0 1px #ffffff;
+}
+.site-shell[data-theme="light"] .section-muted {
+  background: #eaf1f9;
+}
+.site-shell[data-theme="light"] .site-footer {
+  background: #e9f0f8;
+  border-top-color: #243b571c;
+}
+.site-shell[data-theme="light"] p,
+.site-shell[data-theme="light"] .hero-description,
+.site-shell[data-theme="light"] .project-info > p,
+.site-shell[data-theme="light"] .about-copy p,
+.site-shell[data-theme="light"] .timeline-content p,
+.site-shell[data-theme="light"] .service-card p,
+.site-shell[data-theme="light"] .skill-group-head p,
+.site-shell[data-theme="light"] .journal-card p,
+.site-shell[data-theme="light"] .faq-item > p,
+.site-shell[data-theme="light"] .project-modal > p,
+.site-shell[data-theme="light"] .contact-side p,
+.site-shell[data-theme="light"] .footer-top > div:first-child p {
+  color: #58677d;
+}
+.site-shell[data-theme="light"] h1,
+.site-shell[data-theme="light"] h2,
+.site-shell[data-theme="light"] h3,
+.site-shell[data-theme="light"] h4,
+.site-shell[data-theme="light"] .project-title,
+.site-shell[data-theme="light"] .project-title h3,
+.site-shell[data-theme="light"] .timeline-content h2,
+.site-shell[data-theme="light"] .timeline-content h3,
+.site-shell[data-theme="light"] .service-card h2,
+.site-shell[data-theme="light"] .skill-group h2,
+.site-shell[data-theme="light"] .journal-card h2,
+.site-shell[data-theme="light"] .project-modal h2,
+.site-shell[data-theme="light"] .project-modal h3,
+.site-shell[data-theme="light"] .contact-side h2 {
+  color: #17243a;
+}
+.site-shell[data-theme="light"] .hero-kicker,
+.site-shell[data-theme="light"] .hero-social,
+.site-shell[data-theme="light"] .hero-foot,
+.site-shell[data-theme="light"] .footer-bottom,
+.site-shell[data-theme="light"] .footer-top > div:first-child p {
+  color: #65748a;
+}
+.site-shell[data-theme="light"] .button-secondary {
+  color: #29415f;
+  border-color: #29415f35;
+  background: #ffffffb8;
+}
+.site-shell[data-theme="light"] .button-secondary:hover {
+  color: #0878d1;
+  border-color: #1685dc;
+}
+.site-shell[data-theme="light"] .project-filter button {
+  color: #43546c;
+  border-color: #29415f25;
+  background: #ffffff;
+}
+.site-shell[data-theme="light"] .project-filter button.filter-active {
+  color: #fff;
+  background: #167fe9;
+  border-color: #167fe9;
+}
+.site-shell[data-theme="light"] .project-actions button,
+.site-shell[data-theme="light"] .project-actions a,
+.site-shell[data-theme="light"] .footer-links a {
+  color: #28608f;
+}
+.site-shell[data-theme="light"] .contact-form label {
+  color: #344761;
+}
+.site-shell[data-theme="light"] .contact-form input,
+.site-shell[data-theme="light"] .contact-form textarea {
+  color: #17243a;
+  background: #fff;
+  border-color: #29415f30;
+}
+.site-shell[data-theme="light"] .contact-form input::placeholder,
+.site-shell[data-theme="light"] .contact-form textarea::placeholder {
+  color: #8795a8;
+}
+.site-shell[data-theme="light"] .modal-overlay {
+  background: #14243b80;
+}
+.site-shell[data-theme="light"] .modal-close {
+  color: #263b56;
+  background: #eaf2fb;
+  border-color: #29415f30;
+}
+.site-shell[data-theme="light"] .tag-row span,
+.site-shell[data-theme="light"] .skill-pills span {
+  color: #285b88;
+  background: #e5f2ff;
+  border-color: #1685dc25;
+}
+.site-shell[data-theme="light"] .main-nav a.active:after {
+  background: #1685dc;
+}
+.site-shell[data-theme="light"] .footer-links a:hover,
+.site-shell[data-theme="light"] .text-action:hover {
+  color: #075fa8;
+}
+.site-shell[data-theme="light"] .note-panel,
+.site-shell[data-theme="light"] .cta-strip,
+.site-shell[data-theme="light"] .github-callout {
+  background: #e8f2fc;
+  border-color: #1e42651c;
+}
+.site-shell[data-theme="light"] .note-panel p,
+.site-shell[data-theme="light"] .cta-strip p,
+.site-shell[data-theme="light"] .github-callout p {
+  color: #58677d;
+}
+@media (max-width: 850px) {
+  .theme-toggle {
+    margin-left: auto;
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 620px) {
+  .back-to-top {
+    right: 17px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .theme-toggle span {
+    display: none;
+  }
+  .theme-toggle {
+    width: 39px;
+    padding: 0;
+  }
+}
